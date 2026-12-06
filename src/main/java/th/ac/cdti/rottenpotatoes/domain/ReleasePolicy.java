@@ -46,7 +46,8 @@ public final class ReleasePolicy {
    * @param releaseDate the release date of the movie
    *                    TODO 1.3: @param rating, may it be null because
    *                    the movie has no rating.
-   *                    TODO 1.4: @return, true if the movie has a rating or
+   *                    TODO 1.4: @return, true if and only if the
+   *                    movie has a rating or
    *                    its release date does not require one.
    *                    TODO 1.5: @throws, NullPointerException if
    *                    {@code releaseDate} is null, even when a rating
