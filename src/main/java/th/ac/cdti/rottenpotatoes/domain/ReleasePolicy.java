@@ -6,16 +6,14 @@ import java.util.Objects;
 /**
  * The release rules of Rotten Potatoes that depend on the release date.
  *
- * <p>
- * A rating is required for every movie released on or after 1 November 1968,
- * the day the MPAA
+ * p A rating is required for every movie released on or after
+ * 1 November 1968, the day the MPAA
  * rating system started. Movies released before that day may be shown without a
  * rating. The other
  * release rule, release year 1930 or later, belongs to {@link Movie} and is not
  * repeated here.
  *
- * <p>
- * This class has no state; all methods are pure functions of their arguments.
+ * p This class has no state; all methods are pure functions of their arguments.
  */
 public final class ReleasePolicy {
 

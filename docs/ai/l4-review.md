@@ -13,6 +13,6 @@ Reviewers: Nightlynight24 and Kiadtisak05. Checked against the contract in Relea
 | 22–23        | `IA-07`, `IA-08` วันที่เป็น `null` ทั้งมีและไม่มี rating | `NullPointerException` | โยน exception → ผ่าน                         |
 | 24           | `IA-09` วันที่ `1929-12-31` และไม่มี rating              | `true`                 | `false` → ล้ม                                |
 
-Kept: [[Line 23 (IA-08). A null release date throws NullPointerException even when a rating is provided, as specified in TODO 1.5.]]
+Kept: Line 23 (IA-08). A null release date throws NullPointerException even when a rating is provided, as specified in ReleasePolicy.java
 Counts: แก้ 3 ตัด 2 เพิ่ม 0 เก็บ 1
-Contract changed: [[ThaReleasePolicy.java, isAllowed @return (TODO 1.4). In step 2d, change “true if” to “true if and only if” to specify that a missing rating returns false when the release date is on or after 1968-11-01.]]
+Contract changed: ReleasePolicy.java, isAllowed @return (TODO 1.4). In step 2d, change “true if” to “true if and only if” to specify that a missing rating returns false when the release date is on or after 1968-11-01.

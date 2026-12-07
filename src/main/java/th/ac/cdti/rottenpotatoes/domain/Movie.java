@@ -6,9 +6,8 @@ import java.util.Objects;
 /**
  * A movie in the catalog. Immutable.
  *
- * <p>
- * Rep invariant: title is non-null, non-blank and has no leading or trailing
- * spaces; releaseDate
+ * p Rep invariant: title is non-null, non-blank and has no leading
+ * or trailing spaces; releaseDate
  * is non-null and its year is 1930 or later; rating is non-null whenever
  * {@link ReleasePolicy#requiresRating(LocalDate)} holds for releaseDate;
  * description is non-null.
