@@ -28,10 +28,10 @@ public final class ReleasePolicy {
    *
    * @param releaseDate the release date of the movie
    * @return true if and only if {@code releaseDate}
-   * is on or after 1 November 1968, or later. Earlier dates
-   * return false.
+   *     is on or after 1 November 1968, or later. Earlier dates
+   *     return false.
    * @throws NullPointerException if
-   * {@code releaseDate} is null
+   *     {@code releaseDate} is null
    */
   public static boolean requiresRating(LocalDate releaseDate) {
     Objects.requireNonNull(releaseDate, "releaseDate");
@@ -43,13 +43,13 @@ public final class ReleasePolicy {
    *
    * @param releaseDate the release date of the movie
    * @param rating may it be null because
-   * the movie has no rating.
+   *     the movie has no rating.
    * @return true if and only if the
-   * movie has a rating or
-   * its release date does not require one.
+   *     movie has a rating or
+   *     its release date does not require one.
    * @throws NullPointerException if
-   * {@code releaseDate} is null, even when a rating
-   * is provided
+   *     {@code releaseDate} is null, even when a rating
+   *     is provided
    */
   public static boolean isAllowed(LocalDate releaseDate, Rating rating) {
     Objects.requireNonNull(releaseDate, "releaseDate");
