@@ -3,6 +3,8 @@ package th.ac.cdti.rottenpotatoes.domain;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
+import java.util.TreeSet;
 
 /** A read-only list of movies with the queries that the pages need. */
 public final class MovieCatalog {
@@ -12,6 +14,18 @@ public final class MovieCatalog {
   /** Keeps a copy of the given movies. */
   public MovieCatalog(List<Movie> movies) {
     this.movies = List.copyOf(movies);
+    checkRep();
+  }
+
+  /** Checks that no two movies have the same title, ignoring case. */
+  private void checkRep() {
+    Set<String> titles = new TreeSet<>(String.CASE_INSENSITIVE_ORDER);
+
+    for (Movie movie : movies) {
+      if (!titles.add(movie.title())) {
+        throw new IllegalArgumentException("duplicate title: " + movie.title());
+      }
+    }
   }
 
   /** Returns the movies with this rating, sorted by title. */
