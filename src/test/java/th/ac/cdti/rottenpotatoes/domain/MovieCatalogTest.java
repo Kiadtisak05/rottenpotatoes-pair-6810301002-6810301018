@@ -36,13 +36,11 @@ class MovieCatalogTest {
         .extracting(Movie::rating).isEqualTo(Rating.G);
   }
 
-  @Test
-  void findByTitleIsEmptyWhenMissing() {
+  @Test void findByTitleIsEmptyWhenMissing() {
     assertThat(catalog.findByTitle("Nope")).isEmpty();
   }
   
-  @Test
-  void rejectsDuplicateTitlesIgnoringCase() {
+  @Test void rejectsDuplicateTitlesIgnoringCase() {
     List<Movie> twice = List.of(
         new Movie("Aladdin", Rating.G, "", LocalDate.of(1992, 11, 25)),
         new Movie("ALADDIN", Rating.G, "", LocalDate.of(2019, 5, 24)));
