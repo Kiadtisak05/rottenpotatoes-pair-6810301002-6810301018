@@ -14,7 +14,7 @@ import th.ac.cdti.rottenpotatoes.domain.Rating;
 import th.ac.cdti.rottenpotatoes.persistence.StoredMovie;
 import th.ac.cdti.rottenpotatoes.service.MovieService;
 
-/** Web layer for the movie catalog: lists movies and handles the "new movie" form. */
+/** Web layer for movie list, create, edit, and delete actions. */
 @Controller
 @RequestMapping("/movies")
 public class MoviesController {
@@ -47,7 +47,7 @@ public class MoviesController {
   /**
    * Saves a valid form and redirects to the list (Post/Redirect/Get). An invalid form is
    * shown again with its field errors, and nothing is saved.
-   */
+    */
   @PostMapping
   public String create(
       @Valid @ModelAttribute("movieForm") MovieForm form,
@@ -66,5 +66,40 @@ public class MoviesController {
   public String show(@PathVariable long id, Model model) {
     model.addAttribute("movie", movies.get(id));
     return "movies/show";
+  }
+
+  /** Shows a form prefilled with the selected movie. */
+  @GetMapping("/{id}/edit")
+  public String editForm(@PathVariable long id, Model model) {
+    StoredMovie movie = movies.get(id);
+    model.addAttribute("movieId", id);
+    model.addAttribute("movieForm", MovieForm.from(movie));
+    return "movies/edit";
+  }
+
+  /** Updates a movie and redirects to its detail page. */
+  @PostMapping("/{id}")
+  public String update(
+      @PathVariable long id,
+      @Valid @ModelAttribute("movieForm") MovieForm form,
+      BindingResult errors,
+      Model model,
+      RedirectAttributes redirect) {
+    if (errors.hasErrors()) {
+      model.addAttribute("movieId", id);
+      return "movies/edit";
+    }
+    StoredMovie saved = movies.update(id, form.toMovie());
+    redirect.addFlashAttribute(
+        "notice", "Movie '%s' was updated.".formatted(saved.movie().title()));
+    return "redirect:/movies/" + id;
+  }
+
+  /** Deletes a movie and redirects to the list. */
+  @PostMapping("/{id}/delete")
+  public String delete(@PathVariable long id, RedirectAttributes redirect) {
+    movies.delete(id);
+    redirect.addFlashAttribute("notice", "Movie %d was deleted.".formatted(id));
+    return "redirect:/movies";
   }
 }

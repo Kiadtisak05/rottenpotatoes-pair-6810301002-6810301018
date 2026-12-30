@@ -21,7 +21,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
-
 import th.ac.cdti.rottenpotatoes.domain.Movie;
 import th.ac.cdti.rottenpotatoes.domain.Rating;
 import th.ac.cdti.rottenpotatoes.persistence.StoredMovie;
@@ -97,7 +96,7 @@ class MoviesControllerTest {
         .andExpect(model().attribute("ratings", Rating.values()));
   }
 
-    @Test
+  @Test
   void editFormIsFilledWithTheStoredMovie() throws Exception {
     given(movies.get(1L)).willReturn(ALADDIN);
 
@@ -105,9 +104,16 @@ class MoviesControllerTest {
         .andExpect(status().isOk())
         .andExpect(view().name("movies/edit"))
         .andExpect(model().attribute("movieId", 1L))
-        .andExpect(model().attribute("movieForm", org.hamcrest.Matchers.hasProperty("title", org.hamcrest.Matchers.is("Aladdin"))))
-        .andExpect(model().attribute("movieForm", org.hamcrest.Matchers.hasProperty("rating", org.hamcrest.Matchers.is(Rating.G))))
-        .andExpect(model().attribute("movieForm", org.hamcrest.Matchers.hasProperty("releaseYear", org.hamcrest.Matchers.is(1992))));
+        .andExpect(model().attribute(
+            "movieForm",
+            org.hamcrest.Matchers.hasProperty(
+                "title", org.hamcrest.Matchers.is("Aladdin"))))
+        .andExpect(model().attribute(
+            "movieForm",
+            org.hamcrest.Matchers.hasProperty("rating", org.hamcrest.Matchers.is(Rating.G))))
+        .andExpect(model().attribute(
+            "movieForm",
+            org.hamcrest.Matchers.hasProperty("releaseYear", org.hamcrest.Matchers.is(1992))));
   }
 
   @Test
@@ -133,7 +139,7 @@ class MoviesControllerTest {
         .andExpect(view().name("movies/edit"))
         .andExpect(model().attributeHasFieldErrors("movieForm", "title"));
 
-        then(movies).should(never()).update(eq(1L), any());
+    then(movies).should(never()).update(eq(1L), any());
   }
 
   @Test
@@ -142,6 +148,6 @@ class MoviesControllerTest {
         .andExpect(redirectedUrl("/movies"))
         .andExpect(flash().attribute("notice", "Movie 2 was deleted."));
 
-        then(movies).should().delete(2L);
+    then(movies).should().delete(2L);
   }
 }
